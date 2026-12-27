@@ -5,6 +5,9 @@
   "type": "module",
   "description": "Standalone study clock: flip clock, countdown, burn-in protection.",
   "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/Xiangeifeng/study-clock-app.git"

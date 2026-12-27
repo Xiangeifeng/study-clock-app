@@ -55,7 +55,7 @@
 
 ## 本地开发
 
-需要 Node.js 18+；打 Android 包另外需要 JDK 21 与 Android SDK。
+需要 Node.js 24+（Capacitor CLI 要求；已在 24.22.3 测试）；打 Android 包另外需要 JDK 21 与 Android SDK。
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File dev.ps1 serve     # 网页版预览 http://127.0.0.1:4173/
