@@ -45,7 +45,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Build web bundle
-        run: pnpm exec esbuild src/main.js --bundle --minify --format=iife --target=es2020 --loader:.woff2=file --define:process.env.NODE_ENV='"production"' --outfile=dist/app.js
+        run: pnpm run build
 
       - name: Sync Capacitor
         run: pnpm exec cap sync android
