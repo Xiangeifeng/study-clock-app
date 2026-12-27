@@ -1,0 +1,14 @@
+{
+  "appId": "com.studyclock.app",
+  "appName": "自习时钟",
+  "webDir": "dist",
+  "backgroundColor": "#0b0e12",
+  "android": {
+    "backgroundColor": "#0b0e12",
+    "allowMixedContent": false
+  },
+  "ios": {
+    "backgroundColor": "#0b0e12",
+    "contentInset": "always"
+  }
+}

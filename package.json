@@ -1,0 +1,38 @@
+{
+  "name": "study-clock-app",
+  "private": true,
+  "version": "1.0.8",
+  "type": "module",
+  "description": "Standalone study clock: flip clock, countdown, burn-in protection.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Xiangeifeng/study-clock-app.git"
+  },
+  "scripts": {
+    "dev": "node build.mjs --watch --dev",
+    "build": "node build.mjs",
+    "start": "node scripts/serve.mjs",
+    "sync": "cap sync",
+    "android": "cap open android",
+    "ios": "cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.1.1",
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/core": "^9.1.1",
+    "@capacitor/device": "^9.0.2",
+    "@capacitor/local-notifications": "^9.0.0",
+    "@capacitor/screen-orientation": "^9.0.2",
+    "@capacitor/status-bar": "^9.0.2",
+    "@fontsource/barlow-condensed": "^5.3.1",
+    "@fontsource/inter": "^5.3.1",
+    "lunar-javascript": "^1.7.9",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.1.1",
+    "esbuild": "^0.28.2"
+  }
+}

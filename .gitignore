@@ -1,0 +1,26 @@
+# 依赖
+node_modules/
+
+# 构建产物
+dist/
+android/app/src/main/assets/public/
+android/app/build/
+android/build/
+android/.gradle/
+android/capacitor-cordova-android-plugins/
+
+# 本机配置
+android/local.properties
+android/keystore.properties
+*.jks
+*.keystore
+
+# 发布包（上传到 GitHub Releases，不进仓库）
+release/*.apk
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log

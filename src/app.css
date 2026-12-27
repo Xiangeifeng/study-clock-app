@@ -1,0 +1,552 @@
+/* Bundled OFL font. */
+/* 翻页卡片专用字体（窄体、机械感）；文字类模式用系统字体 */
+@font-face {
+  font-family: 'SC Flip';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('./fonts/barlow-condensed-latin-600-normal.woff2') format('woff2');
+}/* Bundled OFL fonts (Android 上没有 Bahnschrift / Segoe UI，必须自带). */
+
+/* Standalone theme: the plugin used Harness theme tokens, so map them here. */
+:root {
+  color-scheme: dark;
+  --dsw-alias-bg-base: #101317;
+  --dsw-alias-bg-layer-1: #171b21;
+  --dsw-alias-bg-layer-2: #1f242c;
+  --dsw-alias-bg-overlay: #1f242c;
+  --dsw-alias-border-l1: rgba(255, 255, 255, .06);
+  --dsw-alias-border-l2: rgba(255, 255, 255, .12);
+  --dsw-alias-brand-primary: #5b7cfa;
+  --dsw-alias-label-primary: #e9edf3;
+  --dsw-alias-label-secondary: #a7afbb;
+  --dsw-alias-label-tertiary: #78818e;
+  --dsw-alias-label-primary-foreground: #ffffff;
+  --dsw-alias-state-warn-primary: #f0b34a;
+  --dsw-alias-state-success-primary: #3ecf8e;
+  --dsw-alias-state-error-primary: #f05a5a;
+  --dsw-alias-state-idle-primary: #78818e;
+  --dsw-specific-sidebar-fill: #0d1014;
+  font-family: system-ui, -apple-system, 'Roboto', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--dsw-alias-bg-base);
+  color: var(--dsw-alias-label-primary);
+  overscroll-behavior: none;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sc-app {
+  height: 100%;
+  display: block;
+}
+
+/* Mobile safe areas (Capacitor / standalone PWA). */
+.sc-content {
+  padding-bottom: calc(44px + env(safe-area-inset-bottom, 0px)) !important;
+}
+
+/* Touch ergonomics. */
+button,
+input,
+select {
+  touch-action: manipulation;
+}
+
+.sc-time,
+.sc-fs-time,
+.sc-mini {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* 时钟背景是浅色时，整页的控件也跟着变浅色（否则深色底栏会浮在米色上） */
+html.sc-light-chrome {
+  color-scheme: light;
+  --dsw-alias-bg-base: #f5f6f8;
+  --dsw-alias-bg-layer-1: #ffffff;
+  --dsw-alias-bg-layer-2: #eef0f4;
+  --dsw-alias-bg-overlay: #ffffff;
+  --dsw-alias-border-l1: rgba(15, 20, 28, .07);
+  --dsw-alias-border-l2: rgba(15, 20, 28, .13);
+  --dsw-alias-brand-primary: #3b5bfd;
+  --dsw-alias-label-primary: #1a1e24;
+  --dsw-alias-label-secondary: #59616c;
+  --dsw-alias-label-tertiary: #868f9a;
+}
+
+/* 翻页：2D 卡片，旧数字上滑离开、新数字从下滑入（无 3D） */
+.sc-flat-card { position: relative; }
+.sc-flat-prev,
+.sc-flat-next {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.sc-flat-prev { animation: sc-flat-out .12s cubic-bezier(.4, 0, .6, 1) forwards; }
+.sc-flat-next[data-anim='true'] { will-change: transform, opacity; animation: sc-flat-in .12s cubic-bezier(.4, 0, .6, 1) both; }
+@keyframes sc-flat-out {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-72%); opacity: 0; }
+}
+@keyframes sc-flat-in {
+  from { transform: translateY(72%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* 全部改用系统字体：安卓上是 Roboto，和手机自带的时钟一致 */
+.sc-page .sc-time,
+.sc-page .sc-roll,
+.sc-page .sc-fade,
+.sc-page .sc-time-outline {
+  font-family: system-ui, -apple-system, 'Roboto', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 400;
+  letter-spacing: -.015em;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+
+.sc-flat-num {
+  font-family: 'SC Flip', 'DIN Alternate', 'Arial Narrow', sans-serif;
+  font-weight: 600;
+  font-size: 1.16em;
+  letter-spacing: -.02em;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+
+/* 设置页里的小预览切换：时钟 / 倒计时 */
+.sc-preview-tabs {
+  display: flex;
+  gap: 8px;
+  margin: 2px 0 10px;
+}
+
+.sc-preview-tabs .sc-chip {
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 999px;
+}
+
+/* 时钟模式下不显示倒计时的设置面板 */
+.sc-mode-clock #sc-timer {
+  display: none !important;
+}
+
+/* 主界面：只有时钟，铺满整屏 */
+.sc-page.sc-page-clock .sc-head,
+.sc-page.sc-page-clock .sc-card,
+.sc-page.sc-page-clock .sc-notice,
+.sc-page.sc-page-clock .sc-version {
+  display: none !important;
+}
+
+.sc-page.sc-page-clock .sc-content {
+  display: block;
+  height: 100%;
+  max-width: none;
+  padding: 0 !important;
+}
+
+.sc-page.sc-page-clock .sc-scroll {
+  height: 100%;
+  overflow: hidden;
+}
+
+.sc-page.sc-page-clock .sc-surface {
+  height: 100%;
+  min-height: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+
+.sc-page.sc-page-clock .sc-surface-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 0 16px;
+}
+
+/* 设置页：标题栏带返回 */
+.sc-page-settings .sc-head {
+  position: sticky;
+  top: 0;
+  z-index: 12;
+  padding-top: calc(10px + env(safe-area-inset-top, 0px));
+  padding-bottom: 8px;
+  gap: 4px;
+  /* 不用毛玻璃：吸顶且压在滚动内容上，模糊会每帧重算，太费电 */
+  background: var(--dsw-alias-bg-base);
+}
+
+.sc-page-settings .sc-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-left: -8px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--dsw-alias-label-primary);
+  cursor: pointer;
+}
+
+.sc-page-settings .sc-back:active {
+  background: color-mix(in srgb, var(--dsw-alias-label-primary) 8%, transparent);
+}
+
+.sc-page-settings .sc-title {
+  font-size: 19px;
+}
+
+/* 触屏上「按 Esc / 移动鼠标」的提示没有意义 */
+.is-touch .sc-fs-hint {
+  display: none;
+}
+
+/* 手机上没有「小窗」按钮：切后台由系统画中画接管 */
+.is-touch .sc-btn-mini {
+  display: none;
+}
+
+/* 画中画：只留时钟 */
+html.is-pip .sc-head,
+html.is-pip .sc-card,
+html.is-pip .sc-dock,
+html.is-pip .sc-notice,
+html.is-pip .sc-progress,
+html.is-pip .sc-preview-tabs,
+html.is-pip .sc-version,
+html.is-pip .sc-title {
+  display: none !important;
+}
+
+html.is-pip,
+html.is-pip body,
+html.is-pip .sc-page {
+  background: #000 !important;
+  overflow: hidden;
+}
+
+html.is-pip .sc-scroll,
+html.is-pip .sc-content {
+  height: 100%;
+  padding: 0 !important;
+  overflow: hidden;
+  max-width: none;
+}
+
+html.is-pip .sc-surface {
+  min-height: 100%;
+  height: 100%;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+html.is-pip .sc-surface-body {
+  padding: 0 8px 4px;
+  justify-content: center;
+  height: 100%;
+}
+
+html.is-pip .sc-sub {
+  display: none;
+}
+
+/* 画中画里只留时间：隐藏模式切换 */
+html.is-pip .sc-seg {
+  display: none !important;
+}
+
+html.is-pip .sc-scroll {
+  overflow: hidden;
+}
+
+html.is-pip .sc-content {
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 0 !important;
+  max-width: none;
+}
+
+html.is-pip .sc-surface {
+  position: static !important;
+  width: 100%;
+  min-height: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  justify-content: center !important;
+  background: #000 !important;
+}
+
+html.is-pip .sc-surface-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+}
+
+/* 画中画始终纯黑：浮在别的应用上时，背景色/壁纸一律不用 */
+html.is-pip .sc-bg,
+html.is-pip .sc-wp,
+html.is-pip .sc-scrim,
+html.is-pip .sc-tint {
+  opacity: 0 !important;
+  background-image: none !important;
+}
+
+html.is-pip .sc-surface {
+  background: #000 !important;
+}
+
+/* 极简收敛：区块不再描边，靠留白分组，视线上只有时钟最亮 */
+.sc-page .sc-card {
+  border-color: transparent !important;
+  background: transparent !important;
+  padding-left: 2px;
+  padding-right: 2px;
+}
+
+.sc-page .sc-surface {
+  border-color: transparent !important;
+}
+
+.sc-page .sc-card + .sc-card {
+  margin-top: 10px;
+}
+
+.sc-page .sc-card-head {
+  padding-bottom: 4px;
+}
+
+.sc-page .sc-notice {
+  border-color: transparent;
+}
+
+/* 全屏时用全屏自己的胶囊（同款风格，但保留调字号等操作） */
+html.is-fullscreen .sc-dock {
+  display: none !important;
+}
+
+
+/* 底部图标栏 */.sc-dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  /* 要盖在全屏层（2147483000）之上 */
+  z-index: 2147483300;
+  display: flex;
+  justify-content: center;
+  padding: 10px 12px calc(12px + env(safe-area-inset-bottom, 0px));
+  pointer-events: none;
+}
+
+.sc-dock-inner {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px;
+  border: 1px solid color-mix(in srgb, currentColor 9%, transparent);
+  border-radius: 999px;
+  color: var(--dsw-alias-label-tertiary);
+  background: color-mix(in srgb, var(--dsw-alias-bg-layer-1) 92%, transparent);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .34);
+}
+
+.sc-dock-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 60px;
+  height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--dsw-alias-label-tertiary);
+  font: inherit;
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+  transition: color .18s ease, background-color .18s ease;
+}
+
+.sc-dock-btn:hover {
+  color: var(--dsw-alias-label-secondary);
+  background: color-mix(in srgb, var(--dsw-alias-label-primary) 6%, transparent);
+}
+
+.sc-dock-btn:active {
+  transform: scale(.96);
+}
+
+.sc-dock-btn[data-on='true'] {
+  color: var(--dsw-alias-brand-primary);
+  background: color-mix(in srgb, var(--dsw-alias-brand-primary) 11%, transparent);
+}
+
+/* 手机上只留图标（参考图那种纯图标栏） */
+.is-touch .sc-dock-btn span {
+  display: none;
+}
+
+.is-touch .sc-dock-btn {
+  min-width: 54px;
+  padding: 0;
+}
+
+/* 给图标栏让出空间 */
+.sc-page .sc-content {
+  padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important;
+}
+
+/* Narrow screens: stack control rows, drop chrome that only helps on desktop.
+   选择器带 .sc-page 前缀提升优先级——插件在运行时注入的 <style> 比本文件更晚生效。 */
+@media (max-width: 560px) {
+  .sc-page .sc-content {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+  .sc-page .sc-head {
+    padding-top: calc(16px + env(safe-area-inset-top, 0px));
+    margin-bottom: 12px;
+    gap: 8px;
+  }
+  .sc-page .sc-title {
+    font-size: 17px;
+    line-height: 24px;
+  }
+  .sc-page .sc-version {
+    display: none;
+  }
+  .sc-page .sc-surface {
+    min-height: 176px;
+    border-radius: 12px;
+  }
+  .sc-page .sc-surface-body {
+    padding: 22px 18px 16px;
+  }
+  /* 区块标题降一级，只做分组提示 */
+  .sc-page .sc-card-head .sc-card-title {
+    font-size: 12px;
+    letter-spacing: .06em;
+    color: var(--dsw-alias-label-tertiary);
+  }
+  .sc-page .sc-card-head {
+    padding-top: 6px;
+    padding-bottom: 2px;
+  }
+  .sc-page .sc-row {
+    gap: 8px;
+    padding: 8px 0;
+  }
+  /* 计时预设按钮：三列网格，避免「90 分」单独掉一行 */
+  .sc-page .sc-presets {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .sc-page .sc-chip {
+    height: 36px;
+    justify-content: center;
+    padding: 0 8px;
+    font-size: 13.5px;
+  }
+  /* 选择器组：自适应列宽，3 个选项和 8 个选项都能排整齐 */
+  .sc-page .sc-choice {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(74px, 1fr));
+    gap: 8px;
+    width: 100%;
+  }
+  .sc-page .sc-choice .sc-chip {
+    width: 100%;
+    padding: 0 4px;
+  }
+  .sc-page .sc-ctrl {
+    width: 100%;
+    margin-left: 0;
+    justify-content: flex-start;
+  }
+  .sc-page .sc-range {
+    width: 100%;
+    max-width: 260px;
+  }
+  .sc-page .sc-card {
+    padding: 12px 14px;
+  }
+  .sc-page .sc-fs-bar {
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: calc(100% - 24px);
+  }
+  .sc-fs-hint {
+    display: none;
+  }
+}
+
+/* 浅色主题：跟随系统，也可以用 <html data-theme="light|dark"> 强制。 */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) {
+    color-scheme: light;
+    --dsw-alias-bg-base: #f5f6f8;
+    --dsw-alias-bg-layer-1: #ffffff;
+    --dsw-alias-bg-layer-2: #eef0f4;
+    --dsw-alias-bg-overlay: #ffffff;
+    --dsw-alias-border-l1: rgba(15, 20, 28, .07);
+    --dsw-alias-border-l2: rgba(15, 20, 28, .13);
+    --dsw-alias-brand-primary: #3b5bfd;
+    --dsw-alias-label-primary: #1a1e24;
+    --dsw-alias-label-secondary: #59616c;
+    --dsw-alias-label-tertiary: #868f9a;
+    --dsw-alias-label-primary-foreground: #ffffff;
+    --dsw-alias-state-warn-primary: #b7791f;
+    --dsw-alias-state-success-primary: #12805c;
+    --dsw-alias-state-error-primary: #c53030;
+    --dsw-alias-state-idle-primary: #868f9a;
+    --dsw-specific-sidebar-fill: #ffffff;
+  }
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --dsw-alias-bg-base: #f5f6f8;
+  --dsw-alias-bg-layer-1: #ffffff;
+  --dsw-alias-bg-layer-2: #eef0f4;
+  --dsw-alias-bg-overlay: #ffffff;
+  --dsw-alias-border-l1: rgba(15, 20, 28, .07);
+  --dsw-alias-border-l2: rgba(15, 20, 28, .13);
+  --dsw-alias-brand-primary: #3b5bfd;
+  --dsw-alias-label-primary: #1a1e24;
+  --dsw-alias-label-secondary: #59616c;
+  --dsw-alias-label-tertiary: #868f9a;
+  --dsw-alias-label-primary-foreground: #ffffff;
+  --dsw-alias-state-warn-primary: #b7791f;
+  --dsw-alias-state-success-primary: #12805c;
+  --dsw-alias-state-error-primary: #c53030;
+  --dsw-alias-state-idle-primary: #868f9a;
+  --dsw-specific-sidebar-fill: #ffffff;
+}

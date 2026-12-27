@@ -1,0 +1,17 @@
+ext {
+    minSdkVersion = 26
+    // SDK 37 平台包国内镜像还没有，这里用 36；相应的 androidx 版本也降到兼容 36 的档位。
+    compileSdkVersion = 36
+    targetSdkVersion = 36
+    androidxActivityVersion = '1.9.3'
+    androidxAppCompatVersion = '1.7.1'
+    androidxCoordinatorLayoutVersion = '1.2.0'
+    androidxCoreVersion = '1.16.0'
+    androidxFragmentVersion = '1.8.6'
+    coreSplashScreenVersion = '1.0.1'
+    androidxWebkitVersion = '1.12.1'
+    junitVersion = '4.13.2'
+    androidxJunitVersion = '1.2.1'
+    androidxEspressoCoreVersion = '3.6.1'
+    cordovaAndroidVersion = '15.1.0'
+}
