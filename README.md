@@ -49,7 +49,9 @@
 
 ## 安装
 
-目前请从源码构建安装包（见下方「打 release APK」）；后续打好的 APK 会放在 [GitHub Releases](https://github.com/Xiangeifeng/study-clock-app/releases)（Android 8.0 以上）。
+从 [GitHub Releases](https://github.com/Xiangeifeng/study-clock-app/releases/latest) 下载 APK 安装即可（Android 8.0 以上）。
+
+注意：v1.0.8 使用新的 release 签名密钥；若手机上已有其他签名的旧版本，需要先卸载再安装。
 
 也可以直接从源码构建，见下方「打 release APK」。
 
